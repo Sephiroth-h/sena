@@ -1,10 +1,10 @@
 -- ==========================================
 -- 右上角固定汉化标识（支持手动关闭 + 防重复加载）
 -- ==========================================
-local LOAD_TAG = "SenaHub_ZH_CN_Loaded_v1"
+local LOAD_TAG = "SenaHub_ZH_CN_Loaded_v2"
 if getgenv and getgenv()[LOAD_TAG] then
 	warn("[汉化标识] 简体中文汉化包已处于加载状态。")
-	return Translations
+	return getgenv().SenaCnTranslations
 end
 if getgenv then
 	getgenv()[LOAD_TAG] = true
@@ -97,12 +97,11 @@ end
 print("[汉化标识] SenaHub / Steal An Egg 简体中文汉化包已加载（右上角可手动关闭）。")
 showTopRightBadge()
 
--- SenaHub / Steal An Egg 完整简体中文汉化脚本
-
+-- ==========================================
+-- SenaHub / Steal An Egg 完整简体中文汉化词典
+-- ==========================================
 local Translations = {
-	-- ==========================================
 	-- 1. 侧边栏与通用基础词条
-	-- ==========================================
 	["Donate"] = "赞助支持",
 	["MAIN"] = "主要功能",
 	["Home"] = "主页",
@@ -134,10 +133,15 @@ local Translations = {
 	["Secret"] = "秘密",
 	["Eternal"] = "永恒",
 	["Divine"] = "神圣",
+	["COMMUNITY"] = "社区",
+	["APP"] = "应用",
+	["Live Chat"] = "实时聊天",
+	["Livechat War"] = "聊天对战",
+	["Forum"] = "论坛",
+	["Config"] = "配置",
+	["102 rods and 40 fish available"] = "可用鱼竿 102 根、鱼类 40 种",
 
-	-- ==========================================
 	-- 2. Steal（偷蛋抢夺）
-	-- ==========================================
 	["Divine & Eternal"] = "神圣与永恒",
 	["Steal always prioritizes Divine, then Eternal, even outside the name, rarity, area, mutation, weight and value filters. Other eggs follow your filters. Selling filters are separate."] = "无视名称、稀有度、区域、变异、重量和收益过滤，始终优先神圣，其次永恒；其余蛋按你的过滤条件执行。出售过滤相互独立。",
 	["Normal Egg"] = "常规蛋",
@@ -179,7 +183,6 @@ local Translations = {
 	["Spectral"] = "幽灵变异",
 	["Spirit Bloom"] = "灵绽变异",
 	["Thunderous"] = "雷霆变异",
-
 	["Steal By Weight"] = "按重量偷取",
 	["Minimum egg weight in kilograms. 0 accepts any weight."] = "最低蛋重（千克），填 0 表示不限重量。",
 	["e.g. 12000"] = "例如 12000",
@@ -190,6 +193,44 @@ local Translations = {
 	["Heaviest"] = "最重优先",
 	["Auto Index"] = "自动补图鉴",
 	["Also steal eggs whose pet is still missing from your Pet Index, in any area, on top of the filters above. An egg you already hold counts as covered until it hatches."] = "在上方过滤器之外，额外偷取任意区域中宠物图鉴仍缺失蛋的目标；已持有但未孵化的蛋视为已覆盖。",
+	["Auto Steal"] = "自动偷蛋",
+	["Auto Steal (Normal)"] = "自动偷蛋（常规）",
+	["Steals normal-world eggs that match your filters and brings them home."] = "偷取符合过滤条件的常规世界蛋并将其带回基地。",
+	["Open Hop UI"] = "打开跳服界面",
+	["Opens the Rare Egg Hop panel. Pick Divine, Eternal or Secret, and it hops to fresh servers until one is still in the field."] = "打开稀有蛋跳服面板。选择神圣、永恒或秘密，它会不断跳服直到场上有该蛋。",
+	["Help Friend"] = "帮助好友",
+	["Instead of banking a stolen egg, drops it just before the safe zone line so a friend can pick it up."] = "不将偷到的蛋存入基地，而是丢在安全区边缘让好友捡取。",
+	["Aura Bat"] = "光环球棒",
+	["Steal Mode"] = "偷取模式",
+	["If you have good speed better use High Speed User, but if you are newbie, use Low Speed User"] = "若速度较高建议使用高速模式，新手则使用低速模式。",
+	["Low Speed User"] = "低速模式",
+	["High Speed User Normal"] = "高速模式（常规）",
+	["High Speed User (Fly)"] = "高速模式（飞行）",
+	["Zig-Zag High Speed User"] = "之字形高速模式",
+	["Speed Advice"] = "速度建议",
+	["Current Speed: 307.9B (WS 297)"] = "当前速度：307.9B（WS 297）",
+	["Low Speed Boost ON (Enchanted Tree). The Low Speed Multiplier is not used in Boost."] = "低速加速已开启（魔法树）。低速倍率在加速中不生效。",
+	["Low Speed Multiplier"] = "低速倍率",
+	["For Low Speed User mode. Higher = faster grab (shorter hold), lower = safer (longer). Raise it if your account speed is high; lower it if your speed is low."] = "用于低速模式。数值越高拾取越快（按住越短），越低越稳妥（按住越长）；账号速度高就调高，速度低就调低。",
+	["Boost for Mode Low Speed"] = "低速模式加速",
+	["Faster and steadier steals for Low Speed User."] = "让低速模式偷取更快更稳。",
+	["Low Speed Profile"] = "低速档位",
+	["For Low Speed User. Fast is the normal timing. Stable takes a little more care on each steal so fewer steals fail."] = "用于低速模式。快速为常规节奏；稳妥模式每次偷取更谨慎，以减少失败。",
+	["Fast"] = "快速",
+	["Stable"] = "稳妥",
+	["Steal Other Script"] = "偷取他人脚本掉落蛋",
+	["Steal Other Script Areas"] = "他人脚本掉落蛋区域",
+	["Only steal dropped eggs in these areas. Leave empty for every area."] = "仅偷取这些区域内掉落的蛋；留空则不限区域。",
+	["Forest"] = "森林",
+	["Alien"] = "外星",
+	["Enchanted Forest"] = "魔法林",
+	["Light Dark"] = "明暗交界",
+	["Tundra"] = "冻土",
+	["Abyss Ocean"] = "深渊海",
+	["Prehistoric"] = "史前",
+	["Cherry Blossom"] = "樱花",
+	["Egg Filter"] = "蛋过滤",
+	["High Speed User"] = "高速模式",
 
 	-- 透视设置（ESP）
 	["Egg ESP"] = "蛋透视",
@@ -197,6 +238,7 @@ local Translations = {
 	["ESP Details"] = "透视显示详情",
 	["What each label shows. Placed Eggs also labels the eggs on your plot, Icon adds the animal picture to those labels."] = "控制每个标签显示的内容；“已放置蛋”也会标记基地上的蛋，“图标”会在标签中加入动物图片。",
 	["Name"] = "名称",
+	["Name +4"] = "名称 + 额外4项",
 	["Value"] = "价值",
 	["Weight"] = "重量",
 	["Mutation"] = "变异",
@@ -260,19 +302,7 @@ local Translations = {
 	["Clear History"] = "清空记录",
 	["Wipe the list above."] = "清空上方列表。",
 
-	-- 【新增截图1：主面板缺失】
-	["Auto Steal"] = "自动偷蛋",
-	["Auto Steal (Normal)"] = "自动偷蛋（常规）",
-	["Steals normal-world eggs that match your filters and brings them home."] = "偷取符合过滤条件的常规世界蛋并将其带回基地。",
-	["Open Hop UI"] = "打开跳服界面",
-	["Opens the Rare Egg Hop panel. Pick Divine, Eternal or Secret, and it hops to fresh servers until one is still in the field."] = "打开稀有蛋跳服面板。选择神圣、永恒或秘密，它会不断跳服直到场上有该蛋。",
-	["Help Friend"] = "帮助好友",
-	["Instead of banking a stolen egg, drops it just before the safe zone line so a friend can pick it up."] = "不将偷到的蛋存入基地，而是丢在安全区边缘让好友捡取。",
-	["Aura Bat"] = "光环球棒",
-
-	-- ==========================================
 	-- 3. Eggs & Plot（蛋与地块）
-	-- ==========================================
 	["Egg Automation"] = "蛋自动化",
 	["Place"] = "放置设置",
 	["Auto Place Egg"] = "自动放蛋",
@@ -282,13 +312,11 @@ local Translations = {
 	["Place Min Value (money/s)"] = "放蛋最低收益（每秒）",
 	["Only place eggs that make this much money per second or more. Best eggs are placed first. Blank = no value limit. Supports k, m, b."] = "仅放置每秒收益不低于该值的蛋，优先放置收益最高的蛋；留空不限，支持 k、m、b。",
 	["e.g. 100k, 2m"] = "例如 100k, 2m",
-
 	["Hatch"] = "孵化设置",
 	["Auto Hatch Egg"] = "自动孵蛋",
 	["Hatches your placed eggs when they are ready."] = "在已放置的蛋可孵化时自动将其孵化。",
 	["Hatch Min Value (money/s)"] = "孵蛋最低收益（每秒）",
 	["Only hatch placed eggs that make this much money per second or more. Blank = hatch every egg. Supports k, m, b."] = "仅孵化每秒收益不低于该值的已放置蛋；留空则孵化所有蛋，支持 k、m、b。",
-
 	["Mutate"] = "变异设置",
 	["Select Mutation"] = "选择变异",
 	["Which mutations to apply to your placed eggs. Pick more than one and they take turns on every try. The list follows the game, so new mutations show up by themselves. Each needs the matching mutation item in your bag (Enchanted Essence, Abducted from Alien Fishing, Dark Matter from Void Pearls, Thunderous from Sparks, Spirit Bloom and Blacklisted from Slick Rick, Arctic, Frostbite and Aurora from the Tundra Forge)."] = "选择要施加到已放置蛋上的变异；可多选并按每次尝试轮流使用，列表跟随游戏自动更新，每次需背包中有对应变异道具。",
@@ -306,9 +334,7 @@ local Translations = {
 	["Not mutated"] = "未变异",
 	["Ready to hatch"] = "可孵化",
 
-	-- ==========================================
 	-- 4. Pets（宠物管理）
-	-- ==========================================
 	["Pet Selling"] = "宠物出售",
 	["Auto Sell Pet"] = "自动卖宠",
 	["Runs in the background from any world. Sells matching pets; favorite, placed and equipped pets are kept."] = "在任意世界后台运行，自动出售符合条件的宠物；已收藏、已放置和已装备的宠物会保留。",
@@ -320,7 +346,6 @@ local Translations = {
 	["Pets to sell by rarity. Pick All for every rarity."] = "按稀有度选择要出售的宠物；选 All 则匹配所有稀有度。",
 	["Sell By Value (max money/s)"] = "最高每秒收益出售上限",
 	["Only sell pets whose money per second is this or lower. Blank = no value limit. Supports k, m, b."] = "仅出售每秒收益不超过该上限的宠物；留空不限，支持 k、m、b。",
-
 	["Egg Selling"] = "蛋出售",
 	["Auto Sell Egg"] = "自动卖蛋",
 	["Runs in the background from any world. Sells matching unplaced eggs; favorites are kept."] = "在任意世界后台运行，自动出售符合条件的未放置蛋；已收藏的蛋会保留。",
@@ -361,24 +386,21 @@ local Translations = {
 	["Species to Fuse"] = "融合物种",
 	["Only these species go into the machine."] = "只有这些物种会被放入融合机。",
 
-	-- ==========================================
 	-- 5. Events（活动玩法）
-	-- ==========================================
 	["Fishing Mastery"] = "钓鱼精通",
 	["Auto Claim Mastery"] = "自动领取精通奖励",
 	["Claims every Fishing Mastery reward as soon as you have caught enough fish."] = "钓够鱼后立即领取每一档钓鱼精通奖励。",
 	["Auto Trade Pearls"] = "自动兑换珍珠",
 	["Trades your Void Pearls for Dark Matter Mutations every time you have enough (1750 pearls each)."] = "每次集齐足够虚空珍珠（每份 1750 颗）时自动兑换暗物质变异。",
-
 	["Relic Gate"] = "遗迹之门",
 	["About The Gate"] = "遗迹之门说明",
 	["Fish up all 7 relics (Red, Orange, Yellow, Green, Blue, Purple, Pink) and place them in the Relic Gate to open it."] = "钓齐全部 7 枚遗物（红、橙、黄、绿、蓝、紫、粉）并放入遗迹之门以开启它。",
 	["Auto Deposit Relics"] = "自动放入遗物",
 	["Takes every relic you fish up to the Relic Gate, holds it and places it in its slot. Waits for its Task Order turn."] = "将钓到的每枚遗物带到遗迹之门并放入对应槽位，按任务顺序执行。",
-
 	["Stormlands"] = "风暴之地",
 	["About This Event"] = "活动说明",
 	["Every 30 minutes rocks fall in the Stormlands. Smash them for Thunderstones, the lightning rock drops Stormglass. 3 Stormglass start a Storm Rush in the Stormheart Cave, where you catch Sparks."] = "每 30 分钟风暴之地会落石，砸碎可获雷石，闪电石掉落风暴玻璃；集齐 3 个风暴玻璃可在风心洞开启风暴冲刺捕捉火花。",
+	["Sometimes a little star falls near you and runs around for a few minutes. Hold next to it to catch it."] = "有时一颗小星星会在你附近坠落并奔跑数分钟，靠近它并按住即可捕捉。",
 	["Auto Skyfall"] = "自动砸落石",
 	["Smashes the falling rocks for Thunderstones and picks up Stormglass. Waits for its Task Order turn."] = "砸碎落石获取雷石并拾取风暴玻璃，按任务顺序执行。",
 	["Switch Weapons"] = "轮换切换武器",
@@ -389,7 +411,6 @@ local Translations = {
 	["Trades your Sparks for Thunderous Mutations with Rumble after each Storm Rush (150 Sparks each)."] = "每次风暴冲刺后向 Rumble 兑换雷霆变异（每次消耗 150 火花）。",
 	["Auto Buy Stormy Egg"] = "自动购买风暴蛋",
 	["Buys Stormy Eggs with your Thunderstones (200 each) while you have egg space."] = "在有蛋槽位时使用雷石自动购买风暴蛋（每个 200 雷石）。",
-
 	["Black Market"] = "黑市",
 	["About Slick Rick"] = "黑市商人说明",
 	["Slick Rick visits the Alien Planet every 3 hours for 4 minutes and sells rare items. You need 250B Speed to trade with him."] = "Slick Rick 每 3 小时造访外星星球 4 分钟并出售稀有道具，需达到 250B 速度才可交易。",
@@ -402,7 +423,6 @@ local Translations = {
 	["Max Price"] = "最高价格上限",
 	["Skip an item that costs more than this. Blank = any price. Supports k, m, b and t."] = "跳过价格高于此上限的物品；留空不限价格，支持 k、m、b、t。",
 	["e.g. 500b, 2t"] = "例如 500b, 2t",
-
 	["Auto Banjo Cricket"] = "自动弹奏班卓蟋蟀",
 	["Goes into the Enchanted Tree, plays the Banjo Cricket's mushroom song back for all 5 stages, then claims the secret from Jitterbug. Needs the tree unlocked."] = "进入魔法树按 5 个阶段回放班卓蟋蟀的蘑菇曲调，完成后向 Jitterbug 领取秘密奖励（需先解锁魔法树）。",
 	["Butterfly Bloom"] = "蝴蝶盛开",
@@ -445,12 +465,28 @@ local Translations = {
 	["Craft Essence Now"] = "立即合成精华",
 	["Crafts Enchanted Essence right now if you hold the full recipe."] = "若已集齐完整配方，立即合成魔法精华。",
 
-	-- Capture The Egg 抓蛋事件
+	-- 黑市购买清单物品（IMG_4012 ~ IMG_4015）
+	["Fractured Mutation"] = "碎裂变异",
+	["Nitro Mutation"] = "氮气变异",
+	["Blacklisted Mutation"] = "暗黑变异",
+	["Spirit Bloom Mutation"] = "灵绽变异",
+	["Smuggled Egg"] = "走私蛋",
+	["Contraband Egg"] = "违禁蛋",
+	["Mushroom Sword"] = "蘑菇剑",
+	["Dual Blades"] = "双刃",
+	["Coral Trident"] = "珊瑚三叉戟",
+	["Blossom Katana"] = "繁花武士刀",
+	["Enlightened Scythe"] = "启明镰刀",
+	["Mushroom Base Skin"] = "蘑菇基地皮肤",
+	["Jungle Base Skin"] = "丛林基地皮肤",
+	["Coral Base Skin"] = "珊瑚基地皮肤",
+	["Lunar Base Skin"] = "月光基地皮肤",
+	["Sakura Base Skin"] = "樱花基地皮肤",
+
+	-- Capture The Egg & Movement
 	["Capture The Egg"] = "抓蛋事件",
 	["Auto Steal Capture"] = "自动抢夺抓蛋",
 	["For the Capture The Egg event. Steals the event egg the Low Speed User way, then holds it high up so your time keeps going. Re-steals it if you lose it."] = "用于抓蛋事件：以低速方式夺走事件蛋，并将其高举空中以保持计时；若蛋被夺走会重新抢回。",
-
-	-- Movement 移动
 	["Movement"] = "移动",
 	["Admin Abuse Boost"] = "管理员滥用加速",
 	["Only works during Admin Abuse: Auto Steal goes straight to each egg and straight home, at full speed. Do not use it when there is no Admin Abuse."] = "仅在管理员滥用期间生效：自动偷蛋全速直线往返偷蛋并回家；无管理员滥用时请勿使用。",
@@ -467,12 +503,10 @@ local Translations = {
 	["Noclip"] = "穿墙",
 	["Walk through walls and doors."] = "穿墙和门行走。",
 
-	-- Ring Event 戒指事件
+	-- Ring Event, Fire Gem Meteor, Tundra Boss & Forge
 	["Ring Event"] = "戒指事件",
 	["Auto Ring Event"] = "自动收集戒指",
 	["Collects rings along Safe Zone → Forest → Angels & Demons. Waits for its Task Order turn."] = "沿安全区 → 森林 → 天使与恶魔路线收集戒指，按任务顺序执行。",
-
-	-- Fire Gem Meteor 火宝石陨石
 	["Fire Gem Meteor"] = "火宝石陨石",
 	["A meteor crashes into the Tundra when the eggs reset at night and stays for 4 minutes. Smash it with a bat to get a Fire Gem. Put 3 Fire Gems on the podiums to open the Tundra Frontier."] = "夜晚蛋刷新时一颗陨石坠入冻土并停留 4 分钟，用球棒砸碎可获得火宝石；将 3 颗火宝石放上祭坛即可开启冻土边境。",
 	["Frontier is open"] = "边境已开启",
@@ -481,8 +515,6 @@ local Translations = {
 	["Goes to the Tundra when a meteor lands and smashes it with your bats. Waits for its Task Order turn. Switch Weapons in Stormlands also applies here."] = "陨石落地后前往冻土并用球棒砸碎，按任务顺序执行；风暴之地的轮换武器在此同样生效。",
 	["Auto Place Fire Gems"] = "自动放置火宝石",
 	["Puts your Fire Gems on the empty podiums until all 3 are lit."] = "将火宝石放到空祭坛上，直到 3 座全部点亮。",
-
-	-- Tundra Boss 冻土 Boss
 	["Tundra Boss"] = "冻土 Boss",
 	["About The Tundra Boss"] = "冻土 Boss 说明",
 	["Inside the Frozen Frontier, Frostbound monsters drop Snowflakes and sometimes a Frost Heart. Put 6 Frost Hearts on the Frozen Altar to summon a dragon. Beat it for fragments, then trade them at the Dragon Forge."] = "在冰封边境中，霜缚怪物掉落雪花，偶尔掉落霜心；将 6 颗霜心放上冰封祭坛召唤巨龙，击败后获得碎片，再到龙炉兑换。",
@@ -496,9 +528,10 @@ local Translations = {
 	["Hunts Frostbound monsters in the Frozen Frontier for Snowflakes and Frost Hearts. Stops at 6 hearts when Auto Tundra Boss is on."] = "在冰封边境猎杀霜缚怪物获取雪花和霜心；开启自动挑战冻土 Boss 时攒满 6 颗霜心即停止。",
 	["Auto Dodge"] = "自动闪避",
 	["Steps out of the dragon's attack rings and falling icicles before they land, so you stop dying to its skills."] = "在巨龙攻击圆环和落冰落地前移出范围，避免被技能击中。",
-
-	-- Forge & Flakes 锻造与雪花
+	["Combine With Fishing & Treadmill"] = "联动钓鱼与跑步机",
+	["Priority Rotation: Frost Hearts takes turns (3 minutes hunting, 2 minutes off) so Alien Fishing and the treadmill still get time."] = "优先级轮换：刷霜心按轮次执行（猎杀 3 分钟、暂停 2 分钟），为外星钓鱼和跑步机留出时间。",
 	["Forge & Flakes"] = "锻造与雪花",
+	["Forge & Snowflakes"] = "锻造与雪花",
 	["Auto Forge"] = "自动锻造",
 	["Forges what you pick below at the Dragon Forge as soon as you have the fragments."] = "碎片足够时立即在龙炉锻造你勾选的物品。",
 	["Arctic Forge"] = "极地锻造",
@@ -520,20 +553,18 @@ local Translations = {
 	["Auto Abandoned Lab"] = "自动通关废弃实验室",
 	["Does the whole Abandoned Lab quest and unlocks the Cryo Drill. Picks up where you left off."] = "完成废弃实验室全部任务并解锁冰冻钻，从上次中断处继续。",
 
-	-- Wisp Event 灵火事件
+	-- Wisp Event, Shooting Star & Alien Fishing
 	["Wisp Event"] = "灵火事件",
 	["Wisp Companion"] = "灵火同伴",
 	["Complete - the Enchanted Tree is unlocked."] = "已完成——魔法树已解锁。",
 	["Auto Wisp Quest"] = "自动灵火任务",
 	["Meets the Baby Wisp, hunts the quest eggs (Enchanted Forest eggs, an Eternal), fuses an Enchanted Forest animal, claims every reward and files the wisp home to unlock the Enchanted Tree. Needs 50B SpeedPower."] = "与小灵火会合，猎杀任务蛋（魔法林蛋、一只永恒），融合一只魔法林动物，领取全部奖励并送灵火回家以解锁魔法树；需 50B 速度力量。",
-
 	["Shooting Star"] = "流星事件",
 	["Star Alert"] = "流星提醒",
 	["Shows a notification the moment a star starts falling."] = "流星开始坠落时立即显示提醒。",
 	["Auto Catch Star"] = "自动抓流星",
 	["Goes to the star when it lands and catches it. Other tasks pause until it is caught."] = "流星落地后前往捕捉，捕捉完成前暂停其他任务。",
 	["Star Status"] = "流星状态",
-
 	["Alien Fishing"] = "外星钓鱼",
 	["Fish alien waters with the Alien Rod (any rod works). Catches give Void Pearls, eggs and relics."] = "使用外星鱼竿（任意鱼竿皆可）钓外星水域，可获得虚空珍珠、蛋和遗物。",
 	["Auto Fish"] = "自动钓鱼",
@@ -568,9 +599,7 @@ local Translations = {
 	["Minimum Egg Value"] = "钓获蛋最低收益",
 	["Only post eggs worth at least this per second. Blank = every egg. A Kraken is always posted. Supports k, m and b."] = "仅推送每秒收益不低于该值的钓获蛋；留空则不限，海怪（Kraken）始终推送，支持 k、m、b。",
 
-	-- ==========================================
 	-- 5b. Equip & Collect（装备与领取）
-	-- ==========================================
 	["Equip & Collect"] = "装备与领取",
 	["Auto Equip Best"] = "自动装备最强",
 	["Keeps your strongest pets equipped as better ones hatch."] = "更强的宠物孵化后自动将其装备为最强战力。",
@@ -587,9 +616,7 @@ local Translations = {
 	["Upgrade Base Now"] = "立即升级基地",
 	["Buys one base tier right away."] = "立即购买一级基地。",
 
-	-- ==========================================
 	-- 6. Farm（挂机刷取）
-	-- ==========================================
 	["Treadmill"] = "跑步机",
 	["Auto Treadmill"] = "自动刷跑步机",
 	["Walks to your treadmill and farms speed whenever nothing else is running."] = "在其他任务未运行时自动前往跑步机刷取速度。",
@@ -605,9 +632,7 @@ local Translations = {
 	["Teleport To Waypoint"] = "传送至路标",
 	["Moves you straight to the waypoint you picked."] = "直接将你传送到所选路标位置。",
 
-	-- ==========================================
 	-- 7. Visual（视觉伪造）
-	-- ==========================================
 	["Rods"] = "鱼竿外观",
 	["Rods and skins from Fish It. Loading list..."] = "来自 Fish It 的鱼竿与皮肤，正在加载列表...",
 	["Spawn Rod"] = "生成本地鱼竿",
@@ -618,7 +643,6 @@ local Translations = {
 	["Puts the original look back on your fishing rod."] = "恢复鱼竿原本外观。",
 	["Rod Size"] = "鱼竿大小",
 	["1 = the size it has in Fish It. Spawned rods update right away."] = "1 为 Fish It 原尺寸，已生成的鱼竿会立即更新。",
-
 	["Fish"] = "鱼类伪造",
 	["Select Fish"] = "选择鱼类",
 	["Secret and Forgotten fish from Fish It. Loading list..."] = "来自 Fish It 的秘密与遗忘鱼类，正在加载列表...",
@@ -626,11 +650,9 @@ local Translations = {
 	["Downloads the fish and puts it in your backpack under Pets. Only you can see it."] = "生成鱼类并放入背包的“宠物”栏，仅自己可见。",
 	["Fish Weight"] = "鱼类重量比例",
 	["0% = lightest catch, 100% = heaviest Big catch. Size follows Fish It: weight / min weight."] = "0% 为最轻，100% 为最重 Big 尺寸；大小按 Fish It 规则计算。",
-
 	["Manage"] = "视觉管理",
 	["Remove All Visual Items"] = "清除所有视觉物品",
 	["Takes every spawned rod and fish out of your backpack."] = "移除背包中所有本地生成的鱼竿和鱼。",
-
 	["Steal an Egg"] = "蛋与宠物伪造",
 	["Type"] = "伪造类型",
 	["Egg shows in the Eggs tab, Pet under Pets. Both are fake and local-only."] = "选 Egg 显示在蛋栏位，选 Pet 显示在宠物栏位；均为本地伪造，仅自己可见。",
@@ -647,9 +669,7 @@ local Translations = {
 	["Remove Egg / Pet Visuals"] = "清除蛋/宠物伪造",
 	["Takes every spawned fake egg/pet and held model out."] = "移除所有本地生成的伪造蛋/宠物及手持模型。",
 
-	-- ==========================================
-	-- 【新增截图3、4、5：任务排序与一键执行界面】
-	-- ==========================================
+	-- 8. 任务排序、一键执行、监控、性能、守卫与会话
 	["Task Order"] = "任务顺序",
 	["Movable rows run in the order shown, including both Steal tasks. Auto Sell and Auto Hatch run independently in the background. Carried eggs are delivered before switching tasks. Treadmill stays last."] = "可移动的行按从上到下的顺序执行（包含两种偷蛋任务）。自动卖宠和自动孵蛋作为独立后台任务运行。切换任务前会先送达携带的蛋。跑步机始终排在最后。",
 	["Reset"] = "重置",
@@ -665,43 +685,6 @@ local Translations = {
 	["Runs one pass of Auto Sell Pet using the filters above."] = "根据上方过滤条件，立即执行一次自动卖宠。",
 	["Sell Eggs Now"] = "立即出售蛋",
 	["Runs one pass of Auto Sell Egg using the filters above."] = "根据上方过滤条件，立即执行一次自动卖蛋。",
-
-	-- ==========================================
-	-- 【新增截图2：透视详情下拉缺失】
-	-- ==========================================
-	["Name +4"] = "名称 + 额外4项",
-
-	-- ===== 按完整截图补充 =====
-	["Steal Mode"] = "偷取模式",
-	["If you have good speed better use High Speed User, but if you are newbie, use Low Speed User"] = "若速度较高建议使用高速模式，新手则使用低速模式。",
-	["Low Speed User"] = "低速模式",
-	["High Speed User Normal"] = "高速模式（常规）",
-	["High Speed User (Fly)"] = "高速模式（飞行）",
-	["Zig-Zag High Speed User"] = "之字形高速模式",
-	["Speed Advice"] = "速度建议",
-	["Current Speed: 307.9B (WS 297)"] = "当前速度：307.9B（WS 297）",
-	["Low Speed Boost ON (Enchanted Tree). The Low Speed Multiplier is not used in Boost."] = "低速加速已开启（魔法树）。低速倍率在加速中不生效。",
-	["Low Speed Multiplier"] = "低速倍率",
-	["For Low Speed User mode. Higher = faster grab (shorter hold), lower = safer (longer). Raise it if your account speed is high; lower it if your speed is low."] = "用于低速模式。数值越高拾取越快（按住越短），越低越稳妥（按住越长）；账号速度高就调高，速度低就调低。",
-	["Boost for Mode Low Speed"] = "低速模式加速",
-	["Faster and steadier steals for Low Speed User."] = "让低速模式偷取更快更稳。",
-	["Low Speed Profile"] = "低速档位",
-	["For Low Speed User. Fast is the normal timing. Stable takes a little more care on each steal so fewer steals fail."] = "用于低速模式。快速为常规节奏；稳妥模式每次偷取更谨慎，以减少失败。",
-	["Fast"] = "快速",
-	["Stable"] = "稳妥",
-	["Steal Other Script"] = "偷取他人脚本掉落蛋",
-	["Steal Other Script Areas"] = "他人脚本掉落蛋区域",
-	["Only steal dropped eggs in these areas. Leave empty for every area."] = "仅偷取这些区域内掉落的蛋；留空则不限区域。",
-	["Forest"] = "森林",
-	["Alien"] = "外星",
-	["Enchanted Forest"] = "魔法林",
-	["Light Dark"] = "明暗交界",
-	["Tundra"] = "冻土",
-	["Abyss Ocean"] = "深渊海",
-	["Prehistoric"] = "史前",
-	["Cherry Blossom"] = "樱花",
-	["Egg Filter"] = "蛋过滤",
-	["High Speed User"] = "高速模式",
 	["Web Monitoring"] = "网络监控",
 	["Shows this account on senahub.xyz (My Accounts) while it is online: stats, eggs, pets and gears, and lets you change Sena settings from the website. Donator keys only. Off = nothing is sent."] = "账号在线时在 senahub.xyz（我的账号）展示：属性、蛋、宠物和装备，并可在网页端修改 Sena 设置；仅赞助密钥可用。关闭则不发送任何数据。",
 	["Donator"] = "赞助者",
@@ -743,21 +726,190 @@ local Translations = {
 	["Teleports you back into the exact server you are in now."] = "将你传送回当前所在的同一服务器。",
 	["Stop & Unload"] = "停止并卸载",
 	["Turns every loop off and closes the hub. Run the script again to bring it back."] = "关闭所有循环并关闭面板；重新运行脚本即可恢复。",
-	["COMMUNITY"] = "社区",
-	["APP"] = "应用",
-	["Live Chat"] = "实时聊天",
-	["Livechat War"] = "聊天对战",
-	["Forum"] = "论坛",
-	["Config"] = "配置",
-	["102 rods and 40 fish available"] = "可用鱼竿 102 根、鱼类 40 种",
+
+	-- 9. 玩家功能、配置管理与通知弹窗（IMG_4006 ~ IMG_4011）
+	["Anti AFK"] = "防挂机踢出",
+	["Blocks the game's idle kick while the script runs."] = "脚本运行时阻止游戏因挂机超时踢出。",
+	["Auto Reconnect"] = "自动重连",
+	["Automatically reconnects you back to the server upon kick or disconnect."] = "被踢出或断开连接时自动重新连接回服务器。",
+	["Auto Execute (Rejoin)"] = "自动执行（重进）",
+	["Prepares the bootstrapper so the script runs automatically after teleport or reconnect."] = "准备引导程序，在传送或重连后自动运行脚本。",
+	["Config Configuration"] = "配置管理设置",
+	["Config Manager"] = "配置管理器",
+	["Save: None"] = "存档：无",
+	["Config Name"] = "配置名称",
+	["Write config name here"] = "在此输入配置名称",
+	["Select Config"] = "选择配置",
+	["Save Config"] = "保存配置",
+	["Load Config"] = "加载配置",
+	["Delete Config"] = "删除配置",
+	["Override Config"] = "覆盖配置",
+	["Auto-Load Configuration"] = "自动加载设置",
+	["Auto Load Status"] = "自动加载状态",
+	["Auto Load: None"] = "自动加载：无",
+	["Set Auto Load"] = "设为自动加载",
+	["Clear Auto Load"] = "清除自动加载",
+	["Folder Management"] = "文件夹管理",
+	["Export Config"] = "导出配置",
+	["External Config"] = "外部配置",
+	["Paste raw JSON config here"] = "在此粘贴原始 JSON 配置",
+	["Import Config"] = "导入配置",
+	["Reset Configuration"] = "重置配置",
+	["Reset All To Default"] = "全部恢复默认",
+	["External config JSON kosong"] = "外部配置 JSON 为空",
+	["All elements reset to default"] = "所有选项已恢复默认",
+
+	-- 10. 宠物/蛋名称汉化（已去重、按字母排序）
+	["Abyssjaw"] = "深渊颚",
+	["Ankylosaurus"] = "甲龙",
+	["ArchAngel"] = "大天使",
+	["Astral Jackalope"] = "星界鹿角兔",
+	["Aurora Stag"] = "极光雄鹿",
+	["Axolotl"] = "六角恐龙",
+	["Bear"] = "熊",
+	["Beluga Whale"] = "白鲸",
+	["Bird"] = "鸟",
+	["Bladehide"] = "刃皮兽",
+	["Bloomfin"] = "绽鳍兽",
+	["Bloomspire"] = "绽冠兽",
+	["Bronto"] = "雷龙",
+	["Brr Brr Patapim"] = "布鲁布鲁·帕塔皮姆",
+	["Burrowing Owl"] = "穴鸮",
+	["Camel"] = "骆驼",
+	["Catfish"] = "鲶鱼",
+	["Celestial Sunlion"] = "星穹日狮",
+	["Centapede"] = "百足兽",
+	["Centaur"] = "半人马",
+	["Cerberus"] = "地狱犬",
+	["Chicken"] = "鸡",
+	["Chillin Chilli"] = "酷辣椒",
+	["Chimpanzee"] = "黑猩猩",
+	["Cosmic Dragon"] = "星宇龙",
+	["Cosmic Gecko"] = "星宇壁虎",
+	["Cosmic Gorilla"] = "星宇大猩猩",
+	["Cosmic Skeleton Boss"] = "星宇骷髅首领",
+	["Crane"] = "仙鹤",
+	["Crocodile"] = "鳄鱼",
+	["Crustacia"] = "甲壳兽",
+	["Demon Hound"] = "恶魔猎犬",
+	["Dodo"] = "渡渡鸟",
+	["Dog"] = "狗",
+	["Duckling"] = "小鸭",
+	["El Maja"] = "埃尔马哈",
+	["Enchanted Bluejay"] = "魔法蓝鸦",
+	["Eternal Lunar Dragon"] = "永恒月龙",
+	["Fennec"] = "耳廓狐",
+	["Flame Sprite"] = "焰灵",
+	["Flaming Bull"] = "烈焰公牛",
+	["Flarefish"] = "耀鱼",
+	["Flurry Hare"] = "疾风野兔",
+	["Fox"] = "狐狸",
+	["Frog"] = "青蛙",
+	["Frostwing Owl"] = "霜翼鸮",
+	["Gargoyle"] = "石像鬼",
+	["Glacier Elk"] = "冰川麋鹿",
+	["Glacier Walrus"] = "冰川海象",
+	["Glacierhorn Rhino"] = "冰川角犀",
+	["Glacigon"] = "冰川龙",
+	["Gorilla"] = "大猩猩",
+	["Gorilla King"] = "猩猩王",
+	["Holy Peacock"] = "神圣孔雀",
+	["Ice Dragon"] = "冰龙",
+	["Imp"] = "小恶魔",
+	["Jellynova"] = "晶星水母",
+	["Jerboa"] = "跳鼠",
+	["King Mammoth"] = "猛犸王",
+	["King Snake"] = "蛇王",
+	["Kitsune"] = "九尾狐",
+	["Koi"] = "锦鲤",
+	["Kraken"] = "海怪",
+	["La Vacca Saturno Saturnita"] = "土星奶牛·萨图尼塔",
+	["Lava Dragon"] = "熔岩龙",
+	["Lava Gecko"] = "熔岩壁虎",
+	["Lava Iguana"] = "熔岩鬣蜥",
+	["Lava frog"] = "熔岩蛙",
+	["Leviathan"] = "利维坦",
+	["Light Dove"] = "光鸽",
+	["Mammoth"] = "猛犸",
+	["Mantaris"] = "曼塔里斯",
+	["Mosasaurus"] = "沧龙",
+	["Mutant Shark"] = "变异鲨",
+	["Nightflame"] = "夜焰兽",
+	["Obsidian Rex"] = "黑曜暴龙",
+	["Oni Tiger"] = "鬼虎",
+	["Orangutini Ananassini"] = "菠萝猩猩·阿纳纳西尼",
+	["Orca"] = "虎鲸",
+	["Parrotfish"] = "鹦嘴鱼",
+	["Pegasus"] = "飞马",
+	["Penguin"] = "企鹅",
+	["Petal Beetle"] = "花瓣甲虫",
+	["Phoenix"] = "凤凰",
+	["Polar Bear"] = "北极熊",
+	["Prism Gecko"] = "棱镜壁虎",
+	["Prismare"] = "棱晶魇",
+	["Pterodactyl"] = "翼龙",
+	["Pure Jellyfish"] = "纯净水母",
+	["Raccoon"] = "浣熊",
+	["RazorFang"] = "剃刀牙",
+	["Red Panda"] = "小熊猫",
+	["Redmaw"] = "赤颚",
+	["Rhinotaur"] = "犀牛半人马",
+	["Royal Skywhale"] = "皇家空鲸",
+	["Royal Sphinx"] = "皇家狮身人面兽",
+	["Sabertooth Tiger"] = "剑齿虎",
+	["Sacred Moth"] = "圣蛾",
+	["Salamander"] = "火蜥蜴",
+	["Sand Spider"] = "沙蛛",
+	["Scorpion"] = "蝎子",
+	["Shark"] = "鲨鱼",
+	["Skeleton Horse"] = "骷髅马",
+	["Snake"] = "蛇",
+	["Snowy Owl"] = "雪鸮",
+	["Spark Pug"] = "火花巴哥",
+	["Spider"] = "蜘蛛",
+	["Spideron"] = "蛛龙",
+	["Spirit Panda"] = "灵熊猫",
+	["Stag"] = "雄鹿",
+	["Starry Fox"] = "星光狐",
+	["Stormbreaker Rhino"] = "破风犀",
+	["Stormclaw Wolf"] = "风爪狼",
+	["Swan"] = "天鹅",
+	["Swordfish"] = "剑鱼",
+	["TRex"] = "霸王龙",
+	["Tempest Bull"] = "风暴公牛",
+	["The Abominable"] = "雪怪",
+	["Thundercoil"] = "雷线圈",
+	["Thundercrab"] = "雷蟹",
+	["Thunderwool"] = "雷毛兽",
+	["Tideler"] = "潮汐兽",
+	["Tiger"] = "老虎",
+	["Tob Tobi Tob Tob"] = "托布托比托布托布",
+	["Toro"] = "公牛",
+	["Toucan"] = "巨嘴鸟",
+	["Tralaledon"] = "特拉拉顿",
+	["Triceratops"] = "三角龙",
+	["Trulimero Trulicina"] = "特鲁利梅罗·特鲁利奇纳",
+	["Tundra Ox"] = "冻土牛",
+	["Turtle"] = "海龟",
+	["Unicorn"] = "独角兽",
+	["Vexlet"] = "维克斯莱特",
+	["Viridian Prowler"] = "翠绿潜行兽",
+	["Volt Giraffe"] = "伏特长颈鹿",
+	["Walrus"] = "海象",
+	["Whale Shark"] = "鲸鲨",
+	["Winged Lamb"] = "飞翼羔羊",
+	["World Burner"] = "焚世兽",
+	["Xenorath"] = "异形拉特",
+	["Yeti"] = "雪人",
 }
 
--- ==========================================
--- 自动UI文本替换挂载逻辑（兼容 CoreGui / PlayerGui）
--- ==========================================
-local Players = game:GetService("Players")
-local CoreGui = game:GetService("CoreGui")
+if getgenv then
+	getgenv().SenaCnTranslations = Translations
+end
 
+-- ==========================================
+-- 自动 UI 文本替换挂载逻辑（兼容 CoreGui / PlayerGui）
+-- ==========================================
 local function translateText(str)
 	if type(str) ~= "string" or str == "" then
 		return str
@@ -765,8 +917,10 @@ local function translateText(str)
 	if Translations[str] then
 		return Translations[str]
 	end
-	-- 动态组合文本前缀/片段替换
+
 	local res = str
+	res = res:gsub("^Current Speed:%s*", "当前速度：")
+	res = res:gsub("^Session:%s*(%d+)%s*meteors smashed,%s*(%d+)%s*gems placed", "本次：砸碎陨石 %1，已放置宝石 %2")
 	res = res:gsub("^Mutated:", "已变异:")
 	res = res:gsub("Ready to hatch", "可孵化")
 	res = res:gsub("No Egg Carried", "未携带蛋")
@@ -777,12 +931,10 @@ local function translateText(str)
 	res = res:gsub("Stormglass", "风暴玻璃")
 	res = res:gsub("Void Pearls", "虚空珍珠")
 	res = res:gsub("Relics placed", "已放遗物")
-	
-	-- 兼容带括号的任务名称（如 Auto Steal (Normal) 等）
 	res = res:gsub("%(Normal%)", "（常规）")
 	res = res:gsub("%(Hard%)", "（困难）")
-	
-	return res
+
+	return Translations[res] or res
 end
 
 local function hookInstance(inst)
@@ -798,6 +950,12 @@ local function hookInstance(inst)
 		if inst.PlaceholderText ~= "" then
 			inst.PlaceholderText = translateText(inst.PlaceholderText)
 		end
+		inst:GetPropertyChangedSignal("PlaceholderText"):Connect(function()
+			local newPlaceholder = translateText(inst.PlaceholderText)
+			if inst.PlaceholderText ~= newPlaceholder then
+				inst.PlaceholderText = newPlaceholder
+			end
+		end)
 	end
 end
 
