@@ -244,6 +244,16 @@ local Translations = {
 	["Clear History"] = "清空记录",
 	["Wipe the list above."] = "清空上方列表。",
 
+	-- 【新增截图1：主面板缺失】
+	["Auto Steal"] = "自动偷蛋",
+	["Auto Steal (Normal)"] = "自动偷蛋（常规）",
+	["Steals normal-world eggs that match your filters and brings them home."] = "偷取符合过滤条件的常规世界蛋并将其带回基地。",
+	["Open Hop UI"] = "打开跳服界面",
+	["Opens the Rare Egg Hop panel. Pick Divine, Eternal or Secret, and it hops to fresh servers until one is still in the field."] = "打开稀有蛋跳服面板。选择神圣、永恒或秘密，它会不断跳服直到场上有该蛋。",
+	["Help Friend"] = "帮助好友",
+	["Instead of banking a stolen egg, drops it just before the safe zone line so a friend can pick it up."] = "不将偷到的蛋存入基地，而是丢在安全区边缘让好友捡取。",
+	["Aura Bat"] = "光环球棒",
+
 	-- ==========================================
 	-- 3. Eggs & Plot（蛋与地块）
 	-- ==========================================
@@ -479,6 +489,30 @@ local Translations = {
 	["Drops it in All Items (eggs) or Pets with a huge Kg for the inventory flex. Press again for more."] = "以超高重量放入背包蛋列表或宠物栏用于展示，再次点击可继续添加。",
 	["Remove Egg / Pet Visuals"] = "清除蛋/宠物伪造",
 	["Takes every spawned fake egg/pet and held model out."] = "移除所有本地生成的伪造蛋/宠物及手持模型。",
+
+	-- ==========================================
+	-- 【新增截图3、4、5：任务排序与一键执行界面】
+	-- ==========================================
+	["Task Order"] = "任务顺序",
+	["Movable rows run in the order shown, including both Steal tasks. Auto Sell and Auto Hatch run independently in the background. Carried eggs are delivered before switching tasks. Treadmill stays last."] = "可移动的行按从上到下的顺序执行（包含两种偷蛋任务）。自动卖宠和自动孵蛋作为独立后台任务运行。切换任务前会先送达携带的蛋。跑步机始终排在最后。",
+	["Reset"] = "重置",
+	["No matching eggs"] = "无符合条件的蛋",
+	["No eggs to place"] = "没有可放置的蛋",
+	["Active • Gain ticking"] = "运行中 • 收益递增中",
+	["Run Once"] = "立即执行一次",
+	["Place Everything Now"] = "立即放置所有",
+	["Runs one pass of Auto Place, even while the toggle is off."] = "即使“自动放蛋”开关处于关闭状态，也立即执行一次放置。",
+	["Hatch Everything Ready"] = "立即孵化所有",
+	["Runs one pass of Auto Hatch, even while the toggle is off."] = "即使“自动孵蛋”开关处于关闭状态，也立即执行一次孵化。",
+	["Sell Pets Now"] = "立即出售宠物",
+	["Runs one pass of Auto Sell Pet using the filters above."] = "根据上方过滤条件，立即执行一次自动卖宠。",
+	["Sell Eggs Now"] = "立即出售蛋",
+	["Runs one pass of Auto Sell Egg using the filters above."] = "根据上方过滤条件，立即执行一次自动卖蛋。",
+
+	-- ==========================================
+	-- 【新增截图2：透视详情下拉缺失】
+	-- ==========================================
+	["Name +4"] = "名称 + 额外4项",
 }
 
 -- ==========================================
@@ -506,6 +540,11 @@ local function translateText(str)
 	res = res:gsub("Stormglass", "风暴玻璃")
 	res = res:gsub("Void Pearls", "虚空珍珠")
 	res = res:gsub("Relics placed", "已放遗物")
+	
+	-- 兼容带括号的任务名称（如 Auto Steal (Normal) 等）
+	res = res:gsub("%(Normal%)", "（常规）")
+	res = res:gsub("%(Hard%)", "（困难）")
+	
 	return res
 end
 
@@ -544,5 +583,3 @@ if localPlayer then
 end
 
 return Translations
-
-
