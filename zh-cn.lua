@@ -1,3 +1,102 @@
+-- ==========================================
+-- 右上角固定汉化标识（支持手动关闭 + 防重复加载）
+-- ==========================================
+local LOAD_TAG = "SenaHub_ZH_CN_Loaded_v1"
+if getgenv and getgenv()[LOAD_TAG] then
+	warn("[汉化标识] 简体中文汉化包已处于加载状态。")
+	return Translations
+end
+if getgenv then
+	getgenv()[LOAD_TAG] = true
+end
+
+local Players = game:GetService("Players")
+local CoreGui = game:GetService("CoreGui")
+
+local function getTargetParent()
+	local ok, res = pcall(function()
+		return CoreGui
+	end)
+	if ok and res then
+		return res
+	end
+	local lp = Players.LocalPlayer
+	return lp and (lp:FindFirstChildOfClass("PlayerGui") or lp:WaitForChild("PlayerGui", 5))
+end
+
+local function showTopRightBadge()
+	local parent = getTargetParent()
+	if not parent then return end
+
+	local old = parent:FindFirstChild("SenaCnBadgeGui")
+	if old then
+		old:Destroy()
+	end
+
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "SenaCnBadgeGui"
+	gui.ResetOnSpawn = false
+	gui.DisplayOrder = 999999
+	gui.Parent = parent
+
+	-- 右上角固定容器（避开右侧功能图标区，如需下移可调 Y 偏移）
+	local frame = Instance.new("Frame")
+	frame.Name = "TopRightBadge"
+	frame.Size = UDim2.new(0, 176, 0, 28)
+	frame.Position = UDim2.new(1, -188, 0, 12)
+	frame.BackgroundColor3 = Color3.fromRGB(22, 24, 30)
+	frame.BackgroundTransparency = 0.12
+	frame.BorderSizePixel = 0
+	frame.Parent = gui
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 7)
+	corner.Parent = frame
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = Color3.fromRGB(72, 185, 120)
+	stroke.Thickness = 1
+	stroke.Parent = frame
+
+	local label = Instance.new("TextLabel")
+	label.Name = "Title"
+	label.Size = UDim2.new(1, -30, 1, 0)
+	label.Position = UDim2.new(0, 8, 0, 0)
+	label.BackgroundTransparency = 1
+	label.TextColor3 = Color3.fromRGB(130, 235, 170)
+	label.Font = Enum.Font.GothamBold
+	label.TextSize = 12
+	label.TextXAlignment = Enum.TextXAlignment.Left
+	label.Text = "✓ 中文汉化已启用"
+	label.Parent = frame
+
+	local closeBtn = Instance.new("TextButton")
+	closeBtn.Name = "CloseButton"
+	closeBtn.Size = UDim2.new(0, 24, 0, 24)
+	closeBtn.Position = UDim2.new(1, -26, 0.5, -12)
+	closeBtn.BackgroundColor3 = Color3.fromRGB(45, 48, 58)
+	closeBtn.BackgroundTransparency = 0.25
+	closeBtn.BorderSizePixel = 0
+	closeBtn.TextColor3 = Color3.fromRGB(235, 235, 240)
+	closeBtn.Font = Enum.Font.GothamBold
+	closeBtn.TextSize = 13
+	closeBtn.Text = "×"
+	closeBtn.Parent = frame
+
+	local btnCorner = Instance.new("UICorner")
+	btnCorner.CornerRadius = UDim.new(0, 5)
+	btnCorner.Parent = closeBtn
+
+	closeBtn.MouseButton1Click:Connect(function()
+		if gui and gui.Parent then
+			gui:Destroy()
+		end
+	end)
+end
+
+print("[汉化标识] SenaHub / Steal An Egg 简体中文汉化包已加载（右上角可手动关闭）。")
+showTopRightBadge()
+
 -- SenaHub / Steal An Egg 完整简体中文汉化脚本
 
 local Translations = {
@@ -445,3 +544,5 @@ if localPlayer then
 end
 
 return Translations
+
+
