@@ -140,6 +140,8 @@ local Translations = {
 	-- ==========================================
 	["Select Area"] = "选择区域",
 	["Titan Temple"] = "泰坦神庙",
+	["Filter By Rarity"] = "按稀有度筛选",
+	["Only steal these rarities. Leave empty for any rarity."] = "仅偷取这些稀有度。留空则不限。",
 	["Filter By Mutation"] = "按变异筛选",
 	["Only steal eggs carrying one of these mutations. Leave empty for any egg."] = "仅偷取带有以下变异之一的蛋，留空则不限变异。",
 	["Abducted"] = "绑架变异",
@@ -164,6 +166,9 @@ local Translations = {
 	["Spirit Bloom"] = "灵绽变异",
 	["Thunderous"] = "雷霆变异",
 
+	["Area & Value"] = "区域与价值",
+	["Steal By Value"] = "按价值偷取",
+	["Minimum money per second. Supports k, m and b."] = "最低每秒收益。支持 k、m、b 单位。",
 	["Steal By Weight"] = "按重量偷取",
 	["Minimum egg weight in kilograms. 0 accepts any weight."] = "最低蛋重（千克），填 0 表示不限重量。",
 	["e.g. 12000"] = "例如 12000",
@@ -186,6 +191,7 @@ local Translations = {
 	["Mutation"] = "变异",
 	["Placed Eggs"] = "已放置蛋",
 	["Icon"] = "图标",
+	["Name +4"] = "名称 + 额外4项",
 	["ESP Min Rarity"] = "透视最低稀有度",
 	["Only label eggs of this rarity or rarer. Any labels every egg."] = "仅标记该稀有度或更高的蛋，选 Any 则标记所有蛋。",
 	["ESP Min Value"] = "透视最低收益",
@@ -244,7 +250,7 @@ local Translations = {
 	["Clear History"] = "清空记录",
 	["Wipe the list above."] = "清空上方列表。",
 
-	-- 【新增截图1：主面板缺失】
+	-- 自动偷蛋 & 任务排序
 	["Auto Steal"] = "自动偷蛋",
 	["Auto Steal (Normal)"] = "自动偷蛋（常规）",
 	["Steals normal-world eggs that match your filters and brings them home."] = "偷取符合过滤条件的常规世界蛋并将其带回基地。",
@@ -253,6 +259,21 @@ local Translations = {
 	["Help Friend"] = "帮助好友",
 	["Instead of banking a stolen egg, drops it just before the safe zone line so a friend can pick it up."] = "不将偷到的蛋存入基地，而是丢在安全区边缘让好友捡取。",
 	["Aura Bat"] = "光环球棒",
+	["Task Order"] = "任务顺序",
+	["Movable rows run in the order shown, including both Steal tasks. Auto Sell and Auto Hatch run independently in the background. Carried eggs are delivered before switching tasks. Treadmill stays last."] = "可移动的行按从上到下的顺序执行（包含两种偷蛋任务）。自动卖宠和自动孵蛋作为独立后台任务运行。切换任务前会先送达携带的蛋。跑步机始终排在最后。",
+	["Reset"] = "重置",
+	["No matching eggs"] = "无符合条件的蛋",
+	["No eggs to place"] = "没有可放置的蛋",
+	["Active • Gain ticking"] = "运行中 • 收益递增中",
+	["Run Once"] = "立即执行一次",
+	["Place Everything Now"] = "立即放置所有",
+	["Runs one pass of Auto Place, even while the toggle is off."] = "即使“自动放蛋”开关处于关闭状态，也立即执行一次放置。",
+	["Hatch Everything Ready"] = "立即孵化所有",
+	["Runs one pass of Auto Hatch, even while the toggle is off."] = "即使“自动孵蛋”开关处于关闭状态，也立即执行一次孵化。",
+	["Sell Pets Now"] = "立即出售宠物",
+	["Runs one pass of Auto Sell Pet using the filters above."] = "根据上方过滤条件，立即执行一次自动卖宠。",
+	["Sell Eggs Now"] = "立即出售蛋",
+	["Runs one pass of Auto Sell Egg using the filters above."] = "根据上方过滤条件，立即执行一次自动卖蛋。",
 
 	-- ==========================================
 	-- 3. Eggs & Plot（蛋与地块）
@@ -304,6 +325,19 @@ local Translations = {
 	["Pets to sell by rarity. Pick All for every rarity."] = "按稀有度选择要出售的宠物；选 All 则匹配所有稀有度。",
 	["Sell By Value (max money/s)"] = "最高每秒收益出售上限",
 	["Only sell pets whose money per second is this or lower. Blank = no value limit. Supports k, m, b."] = "仅出售每秒收益不超过该上限的宠物；留空不限，支持 k、m、b。",
+	
+	["Pet Fusion"] = "宠物融合",
+	["Auto Fuse"] = "自动融合",
+	["Feeds three matching pets into the Fusion machine over and over. Favorited and equipped pets are never used."] = "反复将三只相匹配的宠物放入融合机。已收藏和装备的宠物绝不会被使用。",
+	["Fusion Rule"] = "融合规则",
+	["Fuse anything that passes the rarity filter, or only the species you pick below."] = "融合任何通过稀有度过滤的宠物，或仅融合你在下方选择的物种。",
+	["Any Species"] = "任何物种",
+	["Rarities to Fuse"] = "融合稀有度",
+	["Only fuse pets of these rarities. Leave empty for any rarity."] = "仅融合这些稀有度的宠物。留空则不限。",
+	["Only when Rule = Selected Species"] = "仅当规则 = 选定的物种时",
+	["Species to Fuse"] = "融合物种",
+	["Only these species go into the machine."] = "只有这些物种会被放入融合机。",
+
 	["Pet Favorite"] = "宠物收藏",
 	["Auto Favorite"] = "自动收藏",
 	["Marks every pet that matches the rule below as a favorite, so Auto Sell and Auto Fuse leave it alone."] = "将符合下方规则的宠物自动标记为收藏，避免被自动卖宠和自动融合处理。",
@@ -410,176 +444,4 @@ local Translations = {
 	["Use Best Rod fishes with the rod you own that gives the most Void Pearls (Kraken > Void > Lunar > Xeno > Alien). Pick a rod to always use it; if you do not have it, your best rod is used."] = "自动选竿会使用你拥有且产出虚空珍珠最多的鱼竿（海怪 > 虚空 > 月光 > 异形 > 外星）；指定鱼竿则优先使用，无该竿时改用最佳竿。",
 	["Use Best Rod"] = "自动最佳鱼竿",
 	["Fishing Area"] = "钓鱼区域",
-	["Normal fishes at your normal spot. Lagoon rides the boat to the Alien Lagoon and fishes there. Lagoon During Eclipse fishes normally and rides to the Lagoon for every Cosmic Eclipse (twice an hour, countdown in Status), when the Nebuloth Kraken can bite. With Auto Steal on (above Alien Fishing in Task Order), it rides back home before every egg reset, lets Auto Steal take the new eggs, then returns to the Lagoon. The Lagoon needs 20 fish caught."] = "常规在普通钓点钓鱼；泻湖会乘船前往外星泻湖钓鱼；日蚀泻湖平时常规钓鱼，每次星宇日蚀（每小时两次，倒计时见状态）前往泻湖钓海怪；若开启自动偷蛋且优先级高于外星钓鱼，会在每次蛋刷新前返航偷蛋再回泻湖（泻湖需先钓够 20 条鱼）。",
-	["Normal"] = "常规",
-	["Lagoon"] = "泻湖",
-	["Lagoon During Eclipse"] = "日蚀泻湖",
-	["Treadmill While Waiting"] = "等咬钩时刷跑步机",
-	["While each cast waits for a bite, trains on your treadmill and reels the catch from there, then goes back to fish. Also trains during the night phase."] = "等待咬钩期间前往跑步机刷属性并在那里收杆，随后返回钓鱼；夜晚阶段也会刷跑步机。",
-	["Teleport To Fishing Spot"] = "传送至钓点",
-	["Moves you to the fishing spot of the selected Fishing Area, facing the water."] = "将你传送至所选钓鱼区域的钓点并朝向水面。",
-	["Teleport To Lagoon"] = "传送至泻湖",
-	["Rides the boat to the Alien Lagoon and moves you to your Lagoon fishing spot. Needs 20 fish caught."] = "乘船前往外星泻湖并到达泻湖钓点（需先钓够 20 条鱼）。",
-	["Fishing Webhook"] = "钓鱼推送",
-	["Posts what Auto Fish catches to Discord, with the item icon. Eggs show rarity, cash per second, size and weight."] = "将自动钓鱼捕获的物品及图标推送到 Discord；蛋会显示稀有度、每秒收益、尺寸和重量。",
-	["Fishing Webhook URL"] = "钓鱼推送链接",
-	["Send Catches"] = "推送捕获类型",
-	["Which catches get posted. Items are mutations, relics and other non-egg rewards. Void Pearls are caught very often, so they are off by default."] = "选择要推送的捕获内容；物品指变异、遗物等非蛋奖励，虚空珍珠因产出频繁默认不推送。",
-	["Egg Rarities"] = "钓获蛋稀有度",
-	["Only post fished eggs of these rarities. Empty = every rarity. A Kraken is always posted."] = "仅推送这些稀有度的钓获蛋；留空则推送所有稀有度，海怪（Kraken）始终推送。",
-	["Minimum Egg Value"] = "钓获蛋最低收益",
-	["Only post eggs worth at least this per second. Blank = every egg. A Kraken is always posted. Supports k, m and b."] = "仅推送每秒收益不低于该值的钓获蛋；留空则不限，海怪（Kraken）始终推送，支持 k、m、b。",
-
-	-- ==========================================
-	-- 6. Farm（挂机刷取）
-	-- ==========================================
-	["Treadmill"] = "跑步机",
-	["Auto Treadmill"] = "自动刷跑步机",
-	["Walks to your treadmill and farms speed whenever nothing else is running."] = "在其他任务未运行时自动前往跑步机刷取速度。",
-	["Auto Upgrade Treadmill"] = "自动升级跑步机",
-	["Buys the next treadmill tier with cash as soon as you can afford it."] = "现金足够时自动购买下一级跑步机。",
-	["Blocker"] = "防占用",
-	["Anti Treadmill"] = "防上跑步机",
-	["Never stay on a treadmill: any mount is dropped right away, and Auto Treadmill is held off while this is on."] = "绝不留在跑步机上：立即取消坐骑，开启期间暂停自动刷跑步机。",
-	["Roaming"] = "漫游传送",
-	["Waypoint"] = "传送路标",
-	["Pick a place, then hit Teleport below."] = "选择目标位置，然后点击下方传送。",
-	["Respawn Point"] = "重生点",
-	["Teleport To Waypoint"] = "传送至路标",
-	["Moves you straight to the waypoint you picked."] = "直接将你传送到所选路标位置。",
-
-	-- ==========================================
-	-- 7. Visual（视觉伪造）
-	-- ==========================================
-	["Rods"] = "鱼竿外观",
-	["Rods and skins from Fish It. Loading list..."] = "来自 Fish It 的鱼竿与皮肤，正在加载列表...",
-	["Spawn Rod"] = "生成本地鱼竿",
-	["Downloads the rod and puts it in your backpack. Equip it like a bat. Only you can see it."] = "生成鱼竿并放入背包，像球棒一样装备，仅自己可见。",
-	["Skin My Fishing Rod"] = "替换鱼竿皮肤",
-	["Your real rod (Haunted Rod and future rods) wears the selected rod. Fishing works the same. Only you can see it."] = "让你的真实鱼竿显示所选外观，钓鱼机制不变，仅自己可见。",
-	["Remove Rod Skin"] = "移除鱼竿皮肤",
-	["Puts the original look back on your fishing rod."] = "恢复鱼竿原本外观。",
-	["Rod Size"] = "鱼竿大小",
-	["1 = the size it has in Fish It. Spawned rods update right away."] = "1 为 Fish It 原尺寸，已生成的鱼竿会立即更新。",
-
-	["Fish"] = "鱼类伪造",
-	["Select Fish"] = "选择鱼类",
-	["Secret and Forgotten fish from Fish It. Loading list..."] = "来自 Fish It 的秘密与遗忘鱼类，正在加载列表...",
-	["Spawn Fish"] = "生成本地鱼类",
-	["Downloads the fish and puts it in your backpack under Pets. Only you can see it."] = "生成鱼类并放入背包的“宠物”栏，仅自己可见。",
-	["Fish Weight"] = "鱼类重量比例",
-	["0% = lightest catch, 100% = heaviest Big catch. Size follows Fish It: weight / min weight."] = "0% 为最轻，100% 为最重 Big 尺寸；大小按 Fish It 规则计算。",
-
-	["Manage"] = "视觉管理",
-	["Remove All Visual Items"] = "清除所有视觉物品",
-	["Takes every spawned rod and fish out of your backpack."] = "移除背包中所有本地生成的鱼竿和鱼。",
-
-	["Steal an Egg"] = "蛋与宠物伪造",
-	["Type"] = "伪造类型",
-	["Egg shows in the Eggs tab, Pet under Pets. Both are fake and local-only."] = "选 Egg 显示在蛋栏位，选 Pet 显示在宠物栏位；均为本地伪造，仅自己可见。",
-	["Egg"] = "蛋",
-	["Pet"] = "宠物",
-	["Select Egg / Pet"] = "选择蛋或宠物",
-	["Which egg or pet to spawn."] = "选择要本地生成的蛋或宠物。",
-	["Size / Flex"] = "体型与展示倍率",
-	["Bigger = heavier Kg & higher value (Kg = base weight x scale^3) AND a bigger egg in your hand. 50 hits the billions."] = "数值越大则显示的重量（Kg）与价值越高，手持蛋也更大；50 可达十亿级。",
-	["Hold in Hand"] = "手持生成",
-	["Spawns a model of it in your hand. Press again for more. (In-hand only - use the other button to also add it to All Items.)"] = "在手中生成模型，再次点击可继续生成（仅手持，需用下方按钮加入物品栏）。",
-	["Add to Backpack (Kg)"] = "加入背包（高重量）",
-	["Drops it in All Items (eggs) or Pets with a huge Kg for the inventory flex. Press again for more."] = "以超高重量放入背包蛋列表或宠物栏用于展示，再次点击可继续添加。",
-	["Remove Egg / Pet Visuals"] = "清除蛋/宠物伪造",
-	["Takes every spawned fake egg/pet and held model out."] = "移除所有本地生成的伪造蛋/宠物及手持模型。",
-
-	-- ==========================================
-	-- 【新增截图3、4、5：任务排序与一键执行界面】
-	-- ==========================================
-	["Task Order"] = "任务顺序",
-	["Movable rows run in the order shown, including both Steal tasks. Auto Sell and Auto Hatch run independently in the background. Carried eggs are delivered before switching tasks. Treadmill stays last."] = "可移动的行按从上到下的顺序执行（包含两种偷蛋任务）。自动卖宠和自动孵蛋作为独立后台任务运行。切换任务前会先送达携带的蛋。跑步机始终排在最后。",
-	["Reset"] = "重置",
-	["No matching eggs"] = "无符合条件的蛋",
-	["No eggs to place"] = "没有可放置的蛋",
-	["Active • Gain ticking"] = "运行中 • 收益递增中",
-	["Run Once"] = "立即执行一次",
-	["Place Everything Now"] = "立即放置所有",
-	["Runs one pass of Auto Place, even while the toggle is off."] = "即使“自动放蛋”开关处于关闭状态，也立即执行一次放置。",
-	["Hatch Everything Ready"] = "立即孵化所有",
-	["Runs one pass of Auto Hatch, even while the toggle is off."] = "即使“自动孵蛋”开关处于关闭状态，也立即执行一次孵化。",
-	["Sell Pets Now"] = "立即出售宠物",
-	["Runs one pass of Auto Sell Pet using the filters above."] = "根据上方过滤条件，立即执行一次自动卖宠。",
-	["Sell Eggs Now"] = "立即出售蛋",
-	["Runs one pass of Auto Sell Egg using the filters above."] = "根据上方过滤条件，立即执行一次自动卖蛋。",
-
-	-- ==========================================
-	-- 【新增截图2：透视详情下拉缺失】
-	-- ==========================================
-	["Name +4"] = "名称 + 额外4项",
-}
-
--- ==========================================
--- 自动UI文本替换挂载逻辑（兼容 CoreGui / PlayerGui）
--- ==========================================
-local Players = game:GetService("Players")
-local CoreGui = game:GetService("CoreGui")
-
-local function translateText(str)
-	if type(str) ~= "string" or str == "" then
-		return str
-	end
-	if Translations[str] then
-		return Translations[str]
-	end
-	-- 动态组合文本前缀/片段替换
-	local res = str
-	res = res:gsub("^Mutated:", "已变异:")
-	res = res:gsub("Ready to hatch", "可孵化")
-	res = res:gsub("No Egg Carried", "未携带蛋")
-	res = res:gsub("Idle in Safe Zone", "安全区空闲")
-	res = res:gsub("Idle in Field", "野外空闲")
-	res = res:gsub("Thunderstones", "雷石")
-	res = res:gsub("Sparks", "火花")
-	res = res:gsub("Stormglass", "风暴玻璃")
-	res = res:gsub("Void Pearls", "虚空珍珠")
-	res = res:gsub("Relics placed", "已放遗物")
-	
-	-- 兼容带括号的任务名称（如 Auto Steal (Normal) 等）
-	res = res:gsub("%(Normal%)", "（常规）")
-	res = res:gsub("%(Hard%)", "（困难）")
-	
-	return res
-end
-
-local function hookInstance(inst)
-	if inst:IsA("TextLabel") or inst:IsA("TextButton") then
-		inst.Text = translateText(inst.Text)
-		inst:GetPropertyChangedSignal("Text"):Connect(function()
-			local newText = translateText(inst.Text)
-			if inst.Text ~= newText then
-				inst.Text = newText
-			end
-		end)
-	elseif inst:IsA("TextBox") then
-		if inst.PlaceholderText ~= "" then
-			inst.PlaceholderText = translateText(inst.PlaceholderText)
-		end
-	end
-end
-
-local function applyToContainer(container)
-	if not container then return end
-	for _, desc in ipairs(container:GetDescendants()) do
-		hookInstance(desc)
-	end
-	container.DescendantAdded:Connect(hookInstance)
-end
-
-pcall(function()
-	applyToContainer(CoreGui)
-end)
-
-local localPlayer = Players.LocalPlayer
-if localPlayer then
-	local pGui = localPlayer:FindFirstChildOfClass("PlayerGui") or localPlayer:WaitForChild("PlayerGui", 5)
-	applyToContainer(pGui)
-end
-
-return Translations
+	["Normal fishes at your normal spot. Lagoon rides the boat to the Alien Lagoon and fishes there. Lagoon During Eclipse fishes normally
